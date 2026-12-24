@@ -68,6 +68,8 @@ namespace
 
 void StardustAIModule::onStart()
 {
+    BWAPI::Broodwar->setLocalSpeed(15);
+    
     gameFinished = false;
     currentFrame = 0;
 

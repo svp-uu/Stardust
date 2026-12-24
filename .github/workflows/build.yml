@@ -12,12 +12,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Download BWAPI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $base = "https://github.com"
-          $path = "/bwapi/bwapi/releases/download/v4.4.0/BWAPI_440_Setup.exe"
-          Invoke-WebRequest -Uri ($base + $path) -OutFile "bwapi.exe"
-          7z x bwapi.exe -oC:\BWAPI -y
-        shell: powershell
+          gh release download v4.4.0 -R bwapi/bwapi -p "BWAPI_440_Setup.exe"
+          7z x BWAPI_440_Setup.exe -oC:\BWAPI -y
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2

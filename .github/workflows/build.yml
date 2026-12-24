@@ -11,21 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download BWAPI
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release download v4.4.0 -R bwapi/bwapi -p "BWAPI_440_Setup.exe"
-          7z x BWAPI_440_Setup.exe -oC:\BWAPI -y
-
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
       - name: Build
-        env:
-          BWAPI_DIR: C:\BWAPI
-        run: |
-          msbuild vs\Stardust.sln /p:Configuration=Release /p:Platform=Win32
+        run: msbuild vs\Stardust.sln /p:Configuration=Release /p:Platform=Win32
 
       - name: Upload DLL
         uses: actions/upload-artifact@v4

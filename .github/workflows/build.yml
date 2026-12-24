@@ -13,7 +13,8 @@ jobs:
 
       - name: Download BWAPI
         run: |
-          Invoke-WebRequest -Uri "https://github.com" -OutFile "bwapi.exe"
+          $url = "https://github.com"
+          Invoke-WebRequest -Uri $url -OutFile "bwapi.exe"
           7z x bwapi.exe -oC:\BWAPI -y
         shell: powershell
 
